@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog - Articles</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f6fa; color: #2f3640; }
+        h1 { color: #273c75; }
+        .card { background: #fff; border: 1px solid #dcdde1; border-radius: 6px; padding: 16px; margin-bottom: 14px; }
+        .card h2 { margin: 0 0 8px; }
+        .card a { color: #273c75; text-decoration: none; }
+        .card a:hover { text-decoration: underline; }
+        small { color: #718093; }
+        form { background: #fff; padding: 20px; border: 1px solid #dcdde1; border-radius: 6px; max-width: 480px; margin-top: 24px; }
+        label { display: block; margin: 10px 0 4px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { margin-top: 16px; padding: 10px 18px; background: #44bd32; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #4cd137; }
+    </style>
+</head>
+<body>
+    <h1>Blog - Liste des Articles</h1>
+
+    <div th:each="article : ${articles}" class="card">
+        <h2>
+            <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Titre</a>
+        </h2>
+        <p th:text="${article.content}">Contenu</p>
+        <small>
+            <span th:text="${article.comments != null ? article.comments.size() : 0}">0</span> commentaire(s)
+        </small>
+    </div>
+    <p th:if="${articles.isEmpty()}">Aucun article pour le moment.</p>
+
+    <h2>Ajouter un Article</h2>
+    <form th:action="@{/articles}" th:object="${newArticle}" method="post">
+        <label for="title">Titre</label>
+        <input type="text" id="title" th:field="*{title}" required>
+
+        <label for="content">Contenu</label>
+        <textarea id="content" th:field="*{content}" rows="3"></textarea>
+
+        <button type="submit">Publier</button>
+    </form>
+</body>
+</html>

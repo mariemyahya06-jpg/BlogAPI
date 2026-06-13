@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${article.title}">Article</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f6fa; color: #2f3640; }
+        h1 { color: #273c75; }
+        a.back { color: #273c75; text-decoration: none; }
+        .content { background: #fff; border: 1px solid #dcdde1; border-radius: 6px; padding: 16px; margin-bottom: 24px; }
+        ul.comments { list-style: none; padding: 0; }
+        ul.comments li { background: #fff; border: 1px solid #dcdde1; border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; }
+        .author { color: #273c75; }
+        form { background: #fff; padding: 20px; border: 1px solid #dcdde1; border-radius: 6px; max-width: 480px; margin-top: 16px; }
+        label { display: block; margin: 10px 0 4px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { margin-top: 16px; padding: 10px 18px; background: #44bd32; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #4cd137; }
+    </style>
+</head>
+<body>
+    <p><a class="back" th:href="@{/articles}">&larr; Retour aux articles</a></p>
+
+    <h1 th:text="${article.title}">Titre</h1>
+    <div class="content" th:text="${article.content}">Contenu</div>
+
+    <h2>Commentaires</h2>
+    <ul class="comments">
+        <li th:each="c : ${article.comments}">
+            <span class="author" th:text="${c.author}">Auteur</span> :
+            <span th:text="${c.text}">texte</span>
+        </li>
+        <li th:if="${article.comments.isEmpty()}">Aucun commentaire pour le moment.</li>
+    </ul>
+
+    <h2>Ajouter un Commentaire</h2>
+    <form th:action="@{/articles/{id}/comments(id=${article.id})}" th:object="${newComment}" method="post">
+        <label for="author">Auteur</label>
+        <input type="text" id="author" th:field="*{author}">
+
+        <label for="text">Commentaire</label>
+        <input type="text" id="text" th:field="*{text}" required>
+
+        <button type="submit">Envoyer</button>
+    </form>
+</body>
+</html>
